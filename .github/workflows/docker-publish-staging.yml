@@ -115,6 +115,8 @@ jobs:
             NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_STAGING_API_URL }}
 
       - name: Deploy to Coolify - Staging
-        run: |
-          curl --request GET '${{ secrets.COOLIFY_WEBHOOK }}' --header 'Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}'
+        uses: AI-Hivemind/actions/coolify-deploy@v1
+        with:
+          webhook-url: ${{ secrets.COOLIFY_WEBHOOK }}
+          token: ${{ secrets.COOLIFY_TOKEN }}
 
